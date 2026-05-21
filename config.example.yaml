@@ -1,0 +1,30 @@
+source:
+  driver: mysql
+  dsn: "user:password@tcp(127.0.0.1:3306)/db_source?charset=utf8mb4&parseTime=true&loc=Local"
+
+target:
+  driver: mysql
+  dsn: "user:password@tcp(127.0.0.1:3306)/db_target?charset=utf8mb4&parseTime=true&loc=Local"
+
+output: "compare_result.xlsx"
+
+# true: 只输出不一致或缺失的数据
+# false: 输出所有比对过的数据
+only_differences: true
+
+tables:
+  - name: users
+    sheet: 用户
+    primary_key: id
+    batch_size: 5000
+    include_fields: []
+    exclude_fields: [created_at, updated_at]
+    where: ""
+
+  - name: orders
+    sheet: 订单
+    primary_key: order_id
+    batch_size: 5000
+    include_fields: [order_id, user_id, amount, status, pay_time]
+    exclude_fields: []
+    where: "status <> 'CANCELLED'"

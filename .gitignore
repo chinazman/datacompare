@@ -1,0 +1,22 @@
+# Build outputs
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Local config and generated reports
+config.yaml
+compare_result*.xlsx
+*.log
+
+# Go workspace/cache artifacts
+bin/
+dist/
+coverage.out
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.tmp
